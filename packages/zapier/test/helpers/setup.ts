@@ -15,25 +15,25 @@ type Perform = (z: ZObject, bundle: Bundle) => Promise<any>;
 
 /** The `perform` function of a trigger, create or search, looked up the way Zapier does. */
 function getPerform(kind: 'triggers' | 'creates' | 'searches', key: string): Perform {
-  const perform = App[kind]?.[key]?.operation.perform;
-  if (typeof perform !== 'function') {
-    throw new Error(`${kind}.${key} has no perform function`);
-  }
-  return perform as Perform;
+	const perform = App[kind]?.[key]?.operation.perform;
+	if (typeof perform !== 'function') {
+		throw new Error(`${kind}.${key} has no perform function`);
+	}
+	return perform as Perform;
 }
 
 function setupNock() {
-  beforeAll(() => {
-    nock.disableNetConnect();
-  });
+	beforeAll(() => {
+		nock.disableNetConnect();
+	});
 
-  afterEach(() => {
-    nock.cleanAll();
-  });
+	afterEach(() => {
+		nock.cleanAll();
+	});
 
-  afterAll(() => {
-    nock.enableNetConnect();
-  });
+	afterAll(() => {
+		nock.enableNetConnect();
+	});
 }
 
 export { zapier, nock, App, appTester, API_BASE, setupNock, getPerform };

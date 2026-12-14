@@ -1,36 +1,36 @@
 {
-  "name": "@fynk/zapier",
-  "version": "2.0.0",
-  "description": "fynk is an intelligent document management tool to create, organize and digitally sign legal documents.",
-  "license": "MIT",
-  "type": "module",
-  "exports": "./dist/index.js",
-  "scripts": {
-    "build": "rimraf ./dist && tsc",
-    "_zapier-build": "rimraf ./dist && tsc",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit -p tsconfig.test.json",
-    "test": "vitest --run"
-  },
-  "engines": {
-    "node": ">=22"
-  },
-  "dependencies": {
-    "zapier-platform-core": "18.3.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "9.32.0",
-    "@types/node": "^22.20.8",
-    "eslint": "9.32.0",
-    "nock": "^13.5.6",
-    "rimraf": "^6.1.5",
-    "typescript": "5.9.2",
-    "typescript-eslint": "^8.75.0",
-    "vitest": "^5.1.2",
-    "zapier-platform-cli": "19.4.0"
-  },
-  "private": true,
-  "zapier": {
-    "convertedByCLIVersion": "17.5.0"
-  }
+	"name": "@fynk/zapier",
+	"version": "2.0.0",
+	"description": "fynk is an intelligent document management tool to create, organize and digitally sign legal documents.",
+	"license": "MIT",
+	"type": "module",
+	"exports": "./dist/index.js",
+	"scripts": {
+		"build": "rimraf ./dist && tsc",
+		"_zapier-build": "rimraf ./dist && tsc",
+		"lint": "eslint .",
+		"typecheck": "tsc --noEmit -p tsconfig.test.json",
+		"test": "vitest --run"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"zapier-platform-core": "18.3.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "9.32.0",
+		"@types/node": "^22.20.8",
+		"eslint": "9.32.0",
+		"nock": "^13.5.6",
+		"rimraf": "^6.1.5",
+		"typescript": "5.9.2",
+		"typescript-eslint": "^8.75.0",
+		"vitest": "^5.1.2",
+		"zapier-platform-cli": "19.4.0"
+	},
+	"private": true,
+	"zapier": {
+		"convertedByCLIVersion": "17.5.0"
+	}
 }
