@@ -9,7 +9,7 @@ Monorepo for fynk's workflow-automation integrations. It is **public** and MIT-l
 | Package | What | Published as | Package docs |
 |---|---|---|---|
 | `packages/zapier` | Zapier CLI app (id 227115) | Zapier integration "fynk" | `packages/zapier/CLAUDE.md` |
-| `packages/n8n` | n8n community node | npm `n8n-nodes-fynk` (moving to `@fynk/n8n-nodes-fynk`) | `packages/n8n/AGENTS.md` and `.agents/` |
+| `packages/n8n` | n8n community node | npm `@fynk/n8n-nodes-fynk` (formerly `n8n-nodes-fynk`, deprecated) | `packages/n8n/AGENTS.md` and `.agents/` |
 
 Both started as separate repos and were copied in without history: Zapier from `gitlab.com/fynk/fynk/fynk-zapier` at `6bd9fe7`, n8n from `github.com/fynk-com/n8n-nodes-fynk` at `1c4b344`. Older history lives there.
 

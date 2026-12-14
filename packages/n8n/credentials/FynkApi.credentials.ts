@@ -14,7 +14,7 @@ export class FynkApi implements ICredentialType {
 
 	icon: Icon = 'file:fynk.svg';
 
-	documentationUrl = 'https://github.com/fynk-com/n8n-nodes-fynk?tab=readme-ov-file#credentials';
+	documentationUrl = 'https://github.com/fynk-com/automations/tree/main/packages/n8n#credentials';
 
 	properties: INodeProperties[] = [
 		{

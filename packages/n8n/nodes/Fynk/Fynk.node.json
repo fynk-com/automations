@@ -1,17 +1,17 @@
 {
-	"node": "n8n-nodes-fynk",
+	"node": "@fynk/n8n-nodes-fynk.fynk",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Sales", "Productivity"],
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/fynk-com/n8n-nodes-fynk?tab=readme-ov-file#credentials"
+				"url": "https://github.com/fynk-com/automations/tree/main/packages/n8n#credentials"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://github.com/fynk-com/n8n-nodes-fynk?tab=readme-ov-file"
+				"url": "https://github.com/fynk-com/automations/tree/main/packages/n8n"
 			}
 		]
 	}

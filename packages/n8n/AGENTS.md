@@ -1,4 +1,4 @@
-# n8n-nodes-fynk
+# @fynk/n8n-nodes-fynk
 
 ## About this repository
 

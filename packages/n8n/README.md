@@ -1,10 +1,11 @@
-# n8n-nodes-fynk
+# @fynk/n8n-nodes-fynk
 
 This is an n8n community node for [fynk](https://fynk.com) — an AI contract management platform for creating, sending, and legally signing documents. It helps legal, finance, sales, and operations teams automate document workflows and capture legally binding e-signatures (SES, AES, QES) with a full audit trail.
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
 [Installation](#installation) |
+[Migrating from n8n-nodes-fynk](#migrating-from-n8n-nodes-fynk) |
 [Operations](#operations) |
 [Credentials](#credentials) |
 [Compatibility](#compatibility) |
@@ -14,7 +15,13 @@ This is an n8n community node for [fynk](https://fynk.com) — an AI contract ma
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation and install the package `@fynk/n8n-nodes-fynk`.
+
+## Migrating from n8n-nodes-fynk
+
+This node used to be published as `n8n-nodes-fynk`. That package is deprecated; new versions are only published as `@fynk/n8n-nodes-fynk`.
+
+The two packages can't be installed at the same time, and workflows have to be pointed at the new node. Your saved fynk credentials keep working. Follow the [migration guide](https://github.com/fynk-com/automations/blob/main/docs/n8n-migration.md).
 
 ## Operations
 
@@ -50,6 +57,4 @@ Tested against n8n 2.18. Minimum required version is not yet established — ple
 
 ## Version history
 
-### 0.1.0
-
-Initial release. Supports creating documents from templates.
+See [CHANGELOG.md](https://github.com/fynk-com/automations/blob/main/packages/n8n/CHANGELOG.md).
