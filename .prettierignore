@@ -1,0 +1,6 @@
+# Generated or vendored files
+pnpm-lock.yaml
+devbox.lock
+
+# Docs are not reflowed (n8n agent docs come from the n8n template)
+*.md

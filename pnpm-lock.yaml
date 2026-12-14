@@ -188,6 +188,9 @@ importers:
       '@vingy/nimver':
         specifier: ^5.7.1
         version: 5.7.1
+      prettier:
+        specifier: 3.6.2
+        version: 3.6.2
 
   packages/n8n:
     dependencies:
