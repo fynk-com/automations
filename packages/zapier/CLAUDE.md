@@ -10,8 +10,8 @@ Zapier integration for [fynk](https://app.fynk.com), an intelligent document man
 
 Run these in `packages/zapier` (this package is part of the monorepo's pnpm workspace; see the root `CLAUDE.md`).
 
-- **Run all tests:** `pnpm test` (runs `jest --testTimeout 10000`)
-- **Run a single test:** `pnpm exec jest test/creates/create_document_from_template.test.js`
+- **Run all tests:** `pnpm test` (runs `vitest --run`)
+- **Run a single test:** `pnpm exec vitest --run test/creates/create_document_from_template.test.js`
 - **Build:** `pnpm exec zapier-platform build --skip-dep-install`. Always pass `--skip-dep-install`: without it the CLI reinstalls dependencies in a temp dir outside the workspace, ignoring the lockfile. Delete `build/` afterwards.
 - **Validate:** `pnpm exec zapier-platform validate` (checks app structure)
 - **Deploy:** never run `zapier-platform push`, `promote` or `migrate` locally. Pushing happens in CI from a `zapier-v*` tag; see the release flow in the root `CLAUDE.md`.

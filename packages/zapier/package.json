@@ -5,7 +5,7 @@
   "license": "MIT",
   "main": "index.js",
   "scripts": {
-    "test": "jest --testTimeout 10000"
+    "test": "vitest --run"
   },
   "engines": {
     "node": ">=22"
@@ -14,8 +14,8 @@
     "zapier-platform-core": "18.3.0"
   },
   "devDependencies": {
-    "jest": "^29.6.0",
     "nock": "^13.5.6",
+    "vitest": "^5.1.2",
     "zapier-platform-cli": "19.4.0"
   },
   "private": true,
