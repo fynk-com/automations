@@ -6,6 +6,10 @@
   "scripts": {
     "lint": "pnpm -r run lint",
     "build": "pnpm -r run build",
-    "test": "pnpm -r run test"
+    "test": "pnpm -r run test",
+    "prepare": "nimver install-hooks --force"
+  },
+  "devDependencies": {
+    "@vingy/nimver": "^5.7.1"
   }
 }
