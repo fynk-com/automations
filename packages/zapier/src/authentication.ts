@@ -2,7 +2,7 @@ import type { Authentication, Bundle, HttpResponse, ZObject } from 'zapier-platf
 
 import type { ApiItem, ApiResponse, RequestOptions } from './shared/request.js';
 
-const test = async (z: ZObject, bundle: Bundle) => {
+const test = async (z: ZObject, _bundle: Bundle) => {
   const options: RequestOptions = {
     url: 'https://app.fynk.com/v1/api/me',
     method: 'GET',
