@@ -27,6 +27,8 @@ From the repo root:
 
 - `pnpm install`
 - `pnpm run lint` / `pnpm run build` / `pnpm run test`: run the script in every package that has it
+- `pnpm run format` / `pnpm run format:check`: Prettier over the whole repo, with the shared root `.prettierrc.js` (tabs, single quotes, 100 columns). Markdown is not reflowed.
+- Both packages are TypeScript. n8n lints with `n8n-node lint` (n8n's own rules, required for verification); Zapier with ESLint + typescript-eslint (`packages/zapier/eslint.config.js`) and `pnpm --filter ./packages/zapier typecheck` for source and tests.
 - `pnpm --filter ./packages/<name> <script>`: one package
 
 ## Commits
