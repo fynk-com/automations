@@ -1,0 +1,108 @@
+const { nock, App, appTester, API_BASE, setupNock } = require('../helpers/setup');
+
+describe('triggers.new_party', () => {
+  setupNock();
+
+  it('returns parties and maps id from uuid (happy path)', async () => {
+    const document = 'doc_123';
+    const payload = {
+      data: [
+        {
+          uuid: 'pty_1',
+          reference: 'Employer',
+          entity_type: 'business',
+          entity_name: 'Acme GmbH',
+          address: 'Hauptstraße 1, 1010 Wien',
+          scope: 'internal',
+          is_internal_party: false,
+          is_ready_for_signing: false,
+          ready_for_signing_at: null,
+          created_at: '2025-07-18T08:57:53Z',
+          updated_at: '2025-07-18T08:57:53Z',
+          signatories: []
+        },
+        {
+          uuid: 'pty_2',
+          reference: 'Employee',
+          entity_type: 'person',
+          entity_name: 'Jane Doe',
+          address: null,
+          scope: 'internal_and_external',
+          is_internal_party: false,
+          is_ready_for_signing: true,
+          ready_for_signing_at: '2025-07-20T10:00:00Z',
+          created_at: '2025-07-18T08:57:53Z',
+          updated_at: '2025-07-20T10:00:01Z',
+          signatories: []
+        }
+      ]
+    };
+
+    nock(API_BASE)
+      .get(`/v1/api/documents/${document}/parties`)
+      .reply(200, payload);
+
+    const bundle = { inputData: { document } };
+
+    const results = await appTester(
+      App.triggers['new_party'].operation.perform,
+      bundle
+    );
+
+    expect(Array.isArray(results)).toBe(true);
+    expect(results).toHaveLength(2);
+    // mapper adds id: uuid
+    expect(results[0]).toMatchObject({ id: 'pty_1', uuid: 'pty_1', reference: 'Employer' });
+    expect(results[1]).toMatchObject({ id: 'pty_2', uuid: 'pty_2', reference: 'Employee' });
+    expect(nock.isDone()).toBe(true);
+  });
+
+  it('returns an empty array when the document has no parties', async () => {
+    const document = 'doc_empty';
+
+    nock(API_BASE)
+      .get(`/v1/api/documents/${document}/parties`)
+      .reply(200, { data: [] });
+
+    const bundle = { inputData: { document } };
+
+    const results = await appTester(
+      App.triggers['new_party'].operation.perform,
+      bundle
+    );
+
+    expect(Array.isArray(results)).toBe(true);
+    expect(results).toHaveLength(0);
+    expect(nock.isDone()).toBe(true);
+  });
+
+  it('bubbles up API errors (e.g., 404 Not Found)', async () => {
+    const document = 'doc_missing';
+
+    nock(API_BASE)
+      .get(`/v1/api/documents/${document}/parties`)
+      .reply(404, { error: 'Not found' });
+
+    const bundle = { inputData: { document } };
+
+    await expect(
+      appTester(
+        App.triggers['new_party'].operation.perform,
+        bundle
+      )
+    ).rejects.toThrow();
+
+    expect(nock.isDone()).toBe(true);
+  });
+
+  it('fails fast when required document id is missing', async () => {
+    const bundle = { inputData: {} }; // missing "document"
+
+    await expect(
+      appTester(
+        App.triggers['new_party'].operation.perform,
+        bundle
+      )
+    ).rejects.toThrow();
+  });
+});
