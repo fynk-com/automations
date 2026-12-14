@@ -32,6 +32,8 @@ export class FynkApi implements ICredentialType {
 		properties: {
 			headers: {
 				Authorization: '=Bearer {{$credentials.accessToken}}',
+				// Minimum API version: fynk ignores it if the account's default version is newer.
+				'Fynk-Api-Version': '2025-07-31',
 			},
 		},
 	};
