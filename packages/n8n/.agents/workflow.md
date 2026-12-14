@@ -65,8 +65,8 @@ When asked to build or update a node in this project, follow these steps:
   allow the user to manually test the node in n8n to verify that it does what
   is expected
 - Make sure to use **proper types whenever possible**
-- If you are updating the npm package version, make sure to **update
-  CHANGELOG.md** in the root of the repository
+- Don't bump the version or edit `CHANGELOG.md` by hand: nimver does both when
+  a release is cut from the monorepo root (see the root `CLAUDE.md`)
 
 ## CLI
 This project uses n8n's CLI tool for developing community nodes: `n8n-node`. It
@@ -88,6 +88,10 @@ commands. Short overview of the commands:
   or `n8n-node cloud-support disable` to allow custom ESLint config (disables
   cloud eligibility)
 - `n8n-node release` - publish your community node package to npm.
+  **Never run this locally in this monorepo** (it would bump, tag and write the
+  changelog, competing with nimver). It only runs in the `publish-n8n.yml` CI
+  workflow, where it just lints, builds and publishes. Description of the
+  upstream behaviour, for reference:
   This command handles the complete release process using `release-it`:
   - Builds the node
   - Runs linting checks

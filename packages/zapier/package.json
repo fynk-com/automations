@@ -1,21 +1,22 @@
 {
-  "name": "fynk",
+  "name": "@fynk/zapier",
   "version": "2.0.0",
   "description": "fynk is an intelligent document management tool to create, organize and digitally sign legal documents.",
+  "license": "MIT",
   "main": "index.js",
   "scripts": {
     "test": "jest --testTimeout 10000"
   },
   "engines": {
-    "node": ">=v22",
-    "npm": ">=5.6.0"
+    "node": ">=22"
   },
   "dependencies": {
     "zapier-platform-core": "18.3.0"
   },
   "devDependencies": {
     "jest": "^29.6.0",
-    "nock": "^13.5.6"
+    "nock": "^13.5.6",
+    "zapier-platform-cli": "19.4.0"
   },
   "private": true,
   "zapier": {

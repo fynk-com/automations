@@ -37,7 +37,6 @@
 		"type": "git",
 		"url": "https://github.com/fynk-com/n8n-nodes-fynk.git"
 	},
-	"packageManager": "pnpm@10.33.2",
 	"scripts": {
 		"build": "n8n-node build",
 		"build:watch": "tsc --watch",
