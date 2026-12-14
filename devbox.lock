@@ -1,0 +1,86 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c?lastModified=1797024251&narHash=sha256-9VCZAHS3oQT7vzDKhjNkBHUmtvBx%2F83xRaDsR0%2BqYyc%3D"
+    },
+    "nodejs@26": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "plugin_version": "0.0.6",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#nodejs_26",
+      "source": "devbox-search",
+      "version": "26.14.0",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/y5mahjvpklq6f4xz0rwp473mc7jdsvvk-nodejs-26.14.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/y5mahjvpklq6f4xz0rwp473mc7jdsvvk-nodejs-26.14.0"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/iy6cr69szc72p5v4xh211h3ix40zmib9-nodejs-26.14.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/iy6cr69szc72p5v4xh211h3ix40zmib9-nodejs-26.14.0"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/033czn1118y9p607y3fhvpmzyp0w0rm4-nodejs-26.14.0",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/033czn1118y9p607y3fhvpmzyp0w0rm4-nodejs-26.14.0"
+        }
+      }
+    },
+    "pnpm_10@10.34.7": {
+      "last_modified": "2026-12-11T21:24:11Z",
+      "resolved": "github:NixOS/nixpkgs/5845f98838c97f955775009bea141c8e442b692c#pnpm_10",
+      "source": "devbox-search",
+      "version": "10.34.7",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/346a74m91hzq3rdb78hl01lib5grga5v-pnpm-10.34.7",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/346a74m91hzq3rdb78hl01lib5grga5v-pnpm-10.34.7"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/874bkkiaxb2a8j88c1k0xw5npx7kqp39-pnpm-10.34.7",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/874bkkiaxb2a8j88c1k0xw5npx7kqp39-pnpm-10.34.7"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/3dsc3bj0lilbhgvg4li8p663nk6p3fy2-pnpm-10.34.7",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/3dsc3bj0lilbhgvg4li8p663nk6p3fy2-pnpm-10.34.7"
+        }
+      }
+    }
+  }
+}
