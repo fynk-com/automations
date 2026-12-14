@@ -560,7 +560,9 @@ export class Fynk implements INodeType {
 					returnData.push(...executionData);
 					continue;
 				}
-				if (error instanceof NodeOperationError) throw error;
+				// Returns `error` itself: the constructor passes NodeOperationErrors through unchanged.
+				if (error instanceof NodeOperationError)
+					throw new NodeOperationError(this.getNode(), error, { itemIndex: i });
 				throw new NodeApiError(this.getNode(), error as JsonObject, { itemIndex: i });
 			}
 		}
