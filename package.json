@@ -2,7 +2,7 @@
   "name": "fynk-automations",
   "private": true,
   "license": "MIT",
-  "packageManager": "pnpm@10.34.7",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "lint": "pnpm -r run lint",
     "build": "pnpm -r run build",
