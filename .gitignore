@@ -1,7 +1,8 @@
 node_modules/
 dist/
 /.delta/
-.env*
+.env
+.env.*
 .zapierrc
 build/
 *.zip
