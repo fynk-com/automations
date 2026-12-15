@@ -1,0 +1,85 @@
+# Pushes the Zapier integration (app 227115, from .zapierapprc) to Zapier when a
+# `zapier-v<version>` tag is pushed.
+#
+# ─── RELEASE PROCESS ───────────────────────────────────────────────────────────
+#
+#   pnpm exec nimver bump zapier  # bumps packages/zapier, writes its CHANGELOG, commits, tags zapier-vX.Y.Z
+#   git push --follow-tags        # the tag triggers this workflow
+#
+# `zapier-platform push` uploads the version together with its CHANGELOG.md entry. It does
+# NOT promote it: the new version is private until someone runs `zapier-platform promote`
+# (and `migrate` for existing users) by hand. Those steps stay manual on purpose.
+#
+# ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
+#
+# Store a Zapier deploy key (developer.zapier.com → Settings → Deploy Keys) as the repository
+# secret ZAPIER_DEPLOY_KEY.
+
+name: Deploy Zapier
+
+on:
+  push:
+    tags:
+      - 'zapier-v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Push to Zapier
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/zapier
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history, so the tag can be checked against main.
+          fetch-depth: 0
+
+      - name: Tag must be on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      # Installs the pnpm version from the root package.json `packageManager` field.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Keep in step with devbox.json.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+
+      - name: Tag must be a release version matching package.json
+        run: |
+          v="${GITHUB_REF_NAME#zapier-v}"
+          case "$v" in *-*)
+            echo "Zapier does not accept prerelease versions ($v)"
+            exit 1
+          ;; esac
+          pkg="$(node -p "require('./package.json').version")"
+          if [ "$v" != "$pkg" ]; then
+            echo "Tag version $v does not match packages/zapier/package.json ($pkg)"
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm run lint
+
+      - name: Type-check
+        run: pnpm run typecheck
+
+      - name: Test
+        run: pnpm run test
+
+      # Builds (compiling via _zapier-build), validates and uploads. --skip-dep-install keeps
+      # the lockfile's versions instead of reinstalling dependencies in a temp dir.
+      - name: Push to Zapier
+        run: pnpm exec zapier-platform push --skip-dep-install
+        env:
+          ZAPIER_DEPLOY_KEY: ${{ secrets.ZAPIER_DEPLOY_KEY }}
