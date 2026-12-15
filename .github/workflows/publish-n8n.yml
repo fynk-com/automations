@@ -63,12 +63,23 @@ jobs:
           node-version: '26'
           registry-url: 'https://registry.npmjs.org'
 
+      # OIDC trusted publishing with a dist-tag needs npm >= 11.21, and the npm bundled with
+      # Node isn't guaranteed to be that new (Node 26.13.1 on the runner ships 11.20.0).
+      - name: Use an npm that can publish via OIDC
+        run: npm install -g npm@latest
+
       - run: pnpm install --frozen-lockfile
 
-      # Prereleases from a nimver track (e.g. n8n-v0.2.0-rc.1) go to the `next` dist-tag:
-      # npm refuses to publish a prerelease without an explicit tag.
-      - name: Use the next dist-tag for prereleases
-        run: case "${GITHUB_REF_NAME#n8n-v}" in *-*) echo "NPM_CONFIG_TAG=next" >> "$GITHUB_ENV" ;; esac
+      # A prerelease from a nimver track goes to a dist-tag named after the track
+      # (n8n-v0.2.0-beta.1 → `beta`). npm doesn't infer it from the version and refuses to
+      # publish a prerelease without an explicit tag.
+      - name: Publish prereleases to their track's dist-tag
+        run: |
+          v="${GITHUB_REF_NAME#n8n-v}"
+          case "$v" in *-*)
+            suffix="${v#*-}"
+            echo "NPM_CONFIG_TAG=${suffix%.*}" >> "$GITHUB_ENV"
+          ;; esac
 
       - name: Lint, build and publish with provenance
         working-directory: packages/n8n
