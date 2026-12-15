@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.6] - 2026-12-15
+
+### n8n
+- First release as `@fynk/n8n-nodes-fynk`, replacing `n8n-nodes-fynk`. The node type is now `@fynk/n8n-nodes-fynk.fynk`, so workflows using the old package must be migrated; saved credentials keep working. Uninstall `n8n-nodes-fynk` before installing this package. See the [migration guide](https://github.com/fynk-com/automations/blob/main/docs/n8n-migration.md).
+
+### Commits
+- refactor(n8n): wrap rethrown NodeOperationError for require-node-api-error
+- build(n8n): upgrade @n8n/node-cli to 1.5 and drop release-it
+- feat(n8n): publish as @fynk/n8n-nodes-fynk
+- fix(n8n): send Fynk-Api-Version 2025-07-31
+- build(n8n): drop the prepublishOnly release guard
+
 ## [0.1.5] - 2026-05-04
 
 - Wrap API errors in NodeApiError instead of re-throwing raw errors ([84400af](https://github.com/fynk-com/n8n-nodes-fynk/commit/84400afee59eb5eca29c77041cf53868b0319094))
