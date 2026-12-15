@@ -20,9 +20,9 @@
 #
 # ─── TRACKS ────────────────────────────────────────────────────────────────────
 #
-# A prerelease tag from a nimver track (zapier-v2.1.0-beta.3) is pushed as the labeled
-# version 2.1.0-beta, replacing the track's previous iteration, so test Zaps on it always
-# run the latest one. Labeled versions are for the integration team only: they can't be
+# A prerelease from a nimver track (2.1.0-beta.3) is pushed as the labeled version
+# 2.1.0-beta (see src/shared/version.ts), replacing the track's previous iteration, so test
+# Zaps on it always run the latest one. Labeled versions are for the integration team only: they can't be
 # promoted, migrated to or shared with invited users. Zapier labels allow letters, digits
 # and hyphens, so keep track names short (`2.1.0-beta` is already 10 of the 12 characters).
 #
@@ -82,16 +82,6 @@ jobs:
 
       # Builds (compiling via _zapier-build), validates and uploads. --skip-dep-install keeps
       # the lockfile's versions instead of reinstalling dependencies in a temp dir.
-      # Zapier labels allow no dots: 2.1.0-beta.3 → 2.1.0-beta. Releases keep their version.
-      - name: Use one labeled version per track for prereleases
-        if: github.event_name == 'push'
-        run: |
-          v="${GITHUB_REF_NAME#zapier-v}"
-          case "$v" in *-*)
-            suffix="${v#*-}"
-            npm pkg set version="${v%%-*}-${suffix%.*}"
-          ;; esac
-
       - name: Push to Zapier
         if: github.event_name == 'push'
         run: pnpm exec zapier-platform push --skip-dep-install

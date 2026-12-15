@@ -3,6 +3,7 @@ import zapier, { defineApp } from 'zapier-platform-core';
 import packageJson from '../package.json' with { type: 'json' };
 
 import authentication from './authentication.js';
+import { zapierVersion } from './shared/version.js';
 import newDocumentTrigger from './triggers/new_document.js';
 import newTemplateTrigger from './triggers/new_template.js';
 import newSignedDocumentTrigger from './triggers/new_signed_document.js';
@@ -29,7 +30,7 @@ import findSignatoriesSearch from './searches/find_signatories.js';
 import findDynamicFieldSearch from './searches/find_dynamic_field.js';
 
 export default defineApp({
-	version: packageJson.version,
+	version: zapierVersion(packageJson.version),
 	platformVersion: zapier.version,
 	flags: {
 		skipThrowForStatus: false,
