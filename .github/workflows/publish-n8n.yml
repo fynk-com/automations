@@ -53,12 +53,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # Full history, so the tag can be checked against main.
-          fetch-depth: 0
-
-      - name: Tag must be on main
-        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
 
       # Installs the pnpm version from the root package.json `packageManager` field.
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -69,26 +63,12 @@ jobs:
           node-version: '26'
           registry-url: 'https://registry.npmjs.org'
 
-      # Trusted publishing and dist-tags need npm >= 11.21. Node 26 bundles a new enough npm;
-      # fail loudly instead of installing an unpinned npm at publish time.
-      - name: npm must be >= 11.21
-        run: |
-          v="$(npm -v)"
-          node -e 'const [a, b] = process.argv[1].split(".").map(Number); process.exit(a > 11 || (a === 11 && b >= 21) ? 0 : 1)' "$v" \
-            || { echo "npm $v is older than 11.21"; exit 1; }
-
       - run: pnpm install --frozen-lockfile
 
-      - name: Tag must match package.json
-        run: |
-          v="${GITHUB_REF_NAME#n8n-v}"
-          pkg="$(node -p "require('./packages/n8n/package.json').version")"
-          if [ "$v" != "$pkg" ]; then
-            echo "Tag version $v does not match packages/n8n/package.json ($pkg)"
-            exit 1
-          fi
-          # Prereleases (e.g. 0.2.0-rc.1) go to the `next` dist-tag, not `latest`.
-          case "$v" in *-*) echo "NPM_CONFIG_TAG=next" >> "$GITHUB_ENV" ;; esac
+      # Prereleases from a nimver track (e.g. n8n-v0.2.0-rc.1) go to the `next` dist-tag:
+      # npm refuses to publish a prerelease without an explicit tag.
+      - name: Use the next dist-tag for prereleases
+        run: case "${GITHUB_REF_NAME#n8n-v}" in *-*) echo "NPM_CONFIG_TAG=next" >> "$GITHUB_ENV" ;; esac
 
       - name: Lint, build and publish with provenance
         working-directory: packages/n8n

@@ -48,7 +48,7 @@ Versioning is done by **nimver** (`@vingy/nimver`), independently per package. T
 2. `git push --follow-tags`
 3. The tag triggers the matching workflow: `publish-n8n.yml` publishes to npm with provenance; `deploy-zapier.yml` runs `zapier-platform push` (never `promote` or `migrate`, which stay manual).
 
-Both release workflows refuse tags that aren't on `main` or don't match the package's `package.json` version. n8n prereleases (`0.2.0-rc.1`) publish to the `next` dist-tag; Zapier rejects prereleases. `zapier-platform push` sends the version's `CHANGELOG.md` entry to Zapier along with the build.
+Release tags come only from `nimver bump`; the workflows trust them and don't re-check the version or branch. n8n prereleases (`0.2.0-rc.1`, from a nimver track) publish to the `next` dist-tag. Zapier doesn't accept prerelease versions, so don't cut Zapier releases on a track. `zapier-platform push` sends the version's `CHANGELOG.md` entry to Zapier along with the build.
 
 Rules:
 
