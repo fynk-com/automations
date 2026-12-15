@@ -16,22 +16,19 @@
 #
 # ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
 #
-# Option A, OIDC trusted publishing (the goal, no long-lived secret):
-#   On npmjs.com, open @fynk/n8n-nodes-fynk → Settings → Trusted Publishers → GitHub Actions:
-#     Repository owner: fynk-com
-#     Repository name:  automations
-#     Workflow name:    publish-n8n.yml
-#     Environment:      (blank)
-#   A trusted publisher can only be added once the package exists, so the very first publish
-#   uses option B. Afterwards delete the NPM_TOKEN secret and set "Require 2FA and disallow
-#   tokens" on the package.
+# Publishing uses npm OIDC trusted publishing only; there is no npm token in this repository.
 #
-# Option B, npm token (first publish only):
-#   A granular access token scoped to @fynk with read and write access, stored as the
-#   repository secret NPM_TOKEN. npm stops accepting granular tokens for publishing in
-#   January 2027.
+# A trusted publisher can only be added once the package exists, so the first version
+# (0.1.5) is published by hand, without provenance. Every version after it comes from here.
+# Then, on npmjs.com, open @fynk/n8n-nodes-fynk → Settings → Trusted Publishers → GitHub Actions:
+#   Repository owner: fynk-com
+#   Repository name:  automations
+#   Workflow name:    publish-n8n.yml
+#   Environment:      (blank)
+# and set "Require 2FA and disallow tokens" on the package.
 #
-# Both options produce provenance; it is signed by GitHub's OIDC token (id-token: write).
+# Provenance is signed by GitHub's OIDC token (id-token: write). Submit a version published by
+# this workflow to the n8n Creator Portal, not the hand-published first one.
 
 name: Publish n8n
 
@@ -95,11 +92,4 @@ jobs:
 
       - name: Lint, build and publish with provenance
         working-directory: packages/n8n
-        run: |
-          if [ -n "$NPM_TOKEN" ]; then
-            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
-          fi
-          pnpm run release
-        env:
-          # Only for the very first publish (option B above); remove the secret afterwards.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm run release
