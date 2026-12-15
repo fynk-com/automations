@@ -1,0 +1,55 @@
+# CI for packages/n8n. Path-filtered, so it only runs when the n8n package or shared
+# workspace files change. Note: path-filtered workflows can't be required status checks.
+name: CI n8n
+
+on:
+  pull_request:
+    paths:
+      - 'packages/n8n/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.prettierrc.js'
+      - '.github/workflows/ci-n8n.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/n8n/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - '.prettierrc.js'
+      - '.github/workflows/ci-n8n.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Installs the pnpm version from the root package.json `packageManager` field.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      # Keep in step with devbox.json.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Format
+        run: pnpm exec prettier --check packages/n8n
+
+      - name: Lint
+        run: pnpm --filter ./packages/n8n run lint
+
+      - name: Build
+        run: pnpm --filter ./packages/n8n run build

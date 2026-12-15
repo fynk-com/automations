@@ -1,0 +1,10 @@
+node_modules/
+dist/
+/.delta/
+.env
+.env.*
+!.env.example
+.zapierrc
+build/
+*.zip
+.devbox/
