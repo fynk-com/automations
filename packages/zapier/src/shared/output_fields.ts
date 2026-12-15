@@ -296,7 +296,7 @@ const createDocumentDynamicFieldOutputFields: PlainOutputField[] = [
 	{ key: 'dynamic_fields[]question', label: 'Dynamic Field Question' },
 	{
 		key: 'dynamic_fields[]question_external',
-		label: 'Dynamic Field Question For External',
+		label: 'Dynamic Field Question for External Users',
 	},
 	{ key: 'dynamic_fields[]value', label: 'Dynamic Field Value' },
 	{

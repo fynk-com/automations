@@ -70,7 +70,7 @@ export default {
 			{ key: 'stage', label: 'Document Stage' },
 			{ key: 'locale', label: 'Document Locale' },
 			{ key: 'created_at', label: 'Document Creation Date', type: 'datetime' },
-			{ key: 'updated_at', label: 'Document Updated Date', type: 'datetime' },
+			{ key: 'updated_at', label: 'Document Update Date', type: 'datetime' },
 			{ key: 'archived_at', label: 'Document Archived Date', type: 'datetime' },
 			{ key: 'parties[]uuid', label: 'Document Party UUID' },
 			{ key: 'parties[]reference', label: 'Document Party Name' },
@@ -98,7 +98,7 @@ export default {
 				label: 'Document Party Updated Date',
 				type: 'datetime',
 			},
-			{ key: 'links__show', label: 'Document Links' },
+			{ key: 'links__show', label: 'Document Link' },
 			{
 				key: 'links__latest_revision_pdf',
 				label: 'Document Latest Revision PDF Link',
