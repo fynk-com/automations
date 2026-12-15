@@ -20,6 +20,7 @@ Both started as separate repos and were copied in without history: Zapier from `
 - **pnpm workspace** over `packages/*`, one root `pnpm-lock.yaml`. Don't add per-package lockfiles.
 - **Dependency build scripts** need an explicit decision in `allowBuilds` in `pnpm-workspace.yaml`; pnpm fails the install otherwise. The current ones are all denied, and nothing needs them for lint, build, test or the Zapier build. If `n8n-node dev` ever needs `isolated-vm` compiled, allow that one.
 - When changing the Node major, update `devbox.json` and the `node-version` in `.github/workflows/` together.
+- GitHub Actions are pinned to full commit SHAs with the version in a comment (`uses: actions/checkout@<sha> # v7.0.1`). Update both together; check workflows with `actionlint`.
 
 ## Commands
 
@@ -44,6 +45,8 @@ Versioning is done by **nimver** (`@vingy/nimver`), independently per package. T
 1. `pnpm exec nimver bump <n8n|zapier>`: bumps `package.json`, writes the package's `CHANGELOG.md`, commits and creates an annotated tag.
 2. `git push --follow-tags`
 3. The tag triggers the matching workflow: `publish-n8n.yml` publishes to npm with provenance; `deploy-zapier.yml` runs `zapier-platform push` (never `promote` or `migrate`, which stay manual).
+
+Both release workflows refuse tags that aren't on `main` or don't match the package's `package.json` version. n8n prereleases (`0.2.0-rc.1`) publish to the `next` dist-tag; Zapier rejects prereleases. `zapier-platform push` sends the version's `CHANGELOG.md` entry to Zapier along with the build.
 
 Rules:
 
