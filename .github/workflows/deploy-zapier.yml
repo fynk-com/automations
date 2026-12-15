@@ -14,9 +14,17 @@
 #
 #   gh workflow run deploy-zapier.yml -f snapshot=<label>
 #
-# Run by hand, the workflow pushes the current commit as the private version 0.0.0-<label>
+# Run by hand, the workflow pushes the current commit as the labeled version 0.0.0-<label>
 # (at most 12 characters) instead of the package.json version. Use it to test the pipeline
-# or a branch; invite testers with `zapier-platform users:add`.
+# or a branch.
+#
+# ─── TRACKS ────────────────────────────────────────────────────────────────────
+#
+# A prerelease tag from a nimver track (zapier-v2.1.0-beta.3) is pushed as the labeled
+# version 2.1.0-beta, replacing the track's previous iteration, so test Zaps on it always
+# run the latest one. Labeled versions are for the integration team only: they can't be
+# promoted, migrated to or shared with invited users. Zapier labels allow letters, digits
+# and hyphens, so keep track names short (`2.1.0-beta` is already 10 of the 12 characters).
 #
 # ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
 #
@@ -74,6 +82,16 @@ jobs:
 
       # Builds (compiling via _zapier-build), validates and uploads. --skip-dep-install keeps
       # the lockfile's versions instead of reinstalling dependencies in a temp dir.
+      # Zapier labels allow no dots: 2.1.0-beta.3 → 2.1.0-beta. Releases keep their version.
+      - name: Use one labeled version per track for prereleases
+        if: github.event_name == 'push'
+        run: |
+          v="${GITHUB_REF_NAME#zapier-v}"
+          case "$v" in *-*)
+            suffix="${v#*-}"
+            npm pkg set version="${v%%-*}-${suffix%.*}"
+          ;; esac
+
       - name: Push to Zapier
         if: github.event_name == 'push'
         run: pnpm exec zapier-platform push --skip-dep-install

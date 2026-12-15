@@ -48,7 +48,7 @@ Versioning is done by **nimver** (`@vingy/nimver`), independently per package. T
 2. `git push --follow-tags`
 3. The tag triggers the matching workflow: `publish-n8n.yml` publishes to npm with provenance; `deploy-zapier.yml` runs `zapier-platform push` (never `promote` or `migrate`, which stay manual).
 
-Release tags come only from `nimver bump`; the workflows trust them and don't re-check the version or branch. n8n prereleases (`0.2.0-beta.1`, from a nimver track) publish to a dist-tag named after the track (`beta`). Zapier doesn't accept prerelease versions, so don't cut Zapier releases on a track. `zapier-platform promote` (not `push`) sends the version's `CHANGELOG.md` entry to Zapier. To test the pipeline or a branch without a release, run the deploy workflow by hand: `gh workflow run deploy-zapier.yml -f snapshot=<label>` pushes the private version `0.0.0-<label>`.
+Release tags come only from `nimver bump`; the workflows trust them and don't re-check the version or branch. n8n prereleases (`0.2.0-beta.1`, from a nimver track) publish to a dist-tag named after the track (`beta`). Zapier prereleases push to one labeled version per track (`zapier-v2.1.0-beta.3` → `2.1.0-beta`, team-only, can't be promoted); keep Zapier track names short, since labels max out at 12 characters. `zapier-platform promote` (not `push`) sends the version's `CHANGELOG.md` entry to Zapier. To test the pipeline or a branch without a release, run the deploy workflow by hand: `gh workflow run deploy-zapier.yml -f snapshot=<label>` pushes the private version `0.0.0-<label>`.
 
 Rules:
 
