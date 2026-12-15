@@ -44,7 +44,7 @@ From the repo root:
 
 Versioning is done by **nimver** (`@vingy/nimver`), independently per package. Tags are `n8n-v<version>` and `zapier-v<version>`.
 
-1. `pnpm exec nimver bump <n8n|zapier>`: bumps `package.json`, writes the package's `CHANGELOG.md`, commits and creates an annotated tag.
+1. `pnpm bump <n8n|zapier>` (runs `nimver bump`; `--dry-run` previews it): bumps `package.json`, writes the package's `CHANGELOG.md`, commits and creates an annotated tag.
 2. `git push --follow-tags`
 3. The tag triggers the matching workflow: `publish-n8n.yml` publishes to npm with provenance; `deploy-zapier.yml` runs `zapier-platform push` (never `promote` or `migrate`, which stay manual).
 

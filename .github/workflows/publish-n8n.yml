@@ -7,7 +7,7 @@
 #
 # ─── RELEASE PROCESS ───────────────────────────────────────────────────────────
 #
-#   pnpm exec nimver bump n8n     # bumps packages/n8n, writes its CHANGELOG, commits, tags n8n-vX.Y.Z
+#   pnpm bump n8n                 # bumps packages/n8n, writes its CHANGELOG, commits, tags n8n-vX.Y.Z
 #   git push --follow-tags        # the tag triggers this workflow
 #
 # Never run `pnpm run release` locally: outside CI, `n8n-node release` runs release-it, which

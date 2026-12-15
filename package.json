@@ -8,6 +8,7 @@
 		"build": "pnpm -r run build",
 		"test": "pnpm -r run test",
 		"prepare": "nimver install-hooks --force",
+		"bump": "nimver bump",
 		"format": "prettier --write .",
 		"format:check": "prettier --check ."
 	},
