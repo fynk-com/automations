@@ -12,7 +12,7 @@
 #
 # Never run `pnpm run release` locally: outside CI, `n8n-node release` runs release-it, which
 # bumps, tags and writes a changelog itself, competing with nimver. In CI it only lints,
-# builds and runs `npm publish` with provenance (RELEASE_MODE set for `n8n-node prerelease`).
+# builds and runs `npm publish` with provenance.
 #
 # ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
 #

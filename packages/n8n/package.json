@@ -45,8 +45,7 @@
 		"lint": "n8n-node lint",
 		"lint:fix": "n8n-node lint --fix",
 		"release": "n8n-node release",
-		"format": "prettier --write .",
-		"prepublishOnly": "n8n-node prerelease"
+		"format": "prettier --write ."
 	},
 	"publishConfig": {
 		"access": "public"
