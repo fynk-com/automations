@@ -67,7 +67,7 @@ export default {
 			{ key: 'stage', label: 'Document Stage' },
 			{ key: 'locale', label: 'Document Locale' },
 			{ key: 'created_at', label: 'Document Creation Date', type: 'datetime' },
-			{ key: 'updated_at', label: 'Document Updated Date', type: 'datetime' },
+			{ key: 'updated_at', label: 'Document Update Date', type: 'datetime' },
 			{ key: 'archived_at', label: 'Document Archived Date', type: 'datetime' },
 			{ key: 'parties[]uuid', label: 'Document Party UUID' },
 			{ key: 'parties[]reference', label: 'Document Party Name' },
@@ -77,17 +77,17 @@ export default {
 			{ key: 'parties[]scope', label: 'Document Party Scope' },
 			{
 				key: 'parties[]is_ready_for_signing',
-				label: 'Is Document Party Ready to Sign?',
+				label: 'Is Document Party Ready For Signing?',
 				type: 'boolean',
 			},
 			{
 				key: 'parties[]ready_for_signing_at',
-				label: 'Document Party Ready to Sign Date',
+				label: 'Document Party Ready For Signing Date',
 				type: 'datetime',
 			},
 			{
 				key: 'parties[]created_at',
-				label: 'Document Party Created Date',
+				label: 'Document Party Creation Date',
 				type: 'datetime',
 			},
 			{
@@ -98,11 +98,11 @@ export default {
 			{ key: 'links__show', label: 'Document Link' },
 			{
 				key: 'links__latest_revision_pdf',
-				label: 'Document Last Revision Link',
+				label: 'Document Latest Revision PDF Link',
 			},
 			{
 				key: 'links__latest_revision_pdf_download',
-				label: 'Document Last Revision PDF Download Link',
+				label: 'Document Latest Revision PDF Download Link',
 			},
 		],
 	},

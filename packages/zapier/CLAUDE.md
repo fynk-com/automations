@@ -28,6 +28,8 @@ A Zapier CLI app in **TypeScript, ES modules** (`"type": "module"`), following t
 
 `src/index.ts` registers all triggers, creates, searches, and authentication via `defineApp`. It sets global request headers including `Authorization: Bearer` and `Fynk-Api-Version: 2025-07-31` (a minimum version: fynk ignores it if the account's default is newer).
 
+The app's `version` comes from `package.json` through `zapierVersion` (`src/shared/version.ts`): a nimver prerelease such as `2.1.0-rc.3` becomes the labeled version `2.1.0-rc`, because Zapier labels allow no dots.
+
 ### Module Structure
 
 Each module default-exports an object with `key`, `noun`, `display`, and `operation` (containing `perform`, `inputFields`, `sample`, `outputFields`), checked with `satisfies Trigger` / `Create` / `Search` from `zapier-platform-core`.

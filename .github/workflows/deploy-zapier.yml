@@ -3,12 +3,28 @@
 #
 # ─── RELEASE PROCESS ───────────────────────────────────────────────────────────
 #
-#   pnpm exec nimver bump zapier  # bumps packages/zapier, writes its CHANGELOG, commits, tags zapier-vX.Y.Z
+#   pnpm bump zapier              # bumps packages/zapier, writes its CHANGELOG, commits, tags zapier-vX.Y.Z
 #   git push --follow-tags        # the tag triggers this workflow
 #
-# `zapier-platform push` uploads the version together with its CHANGELOG.md entry. It does
-# NOT promote it: the new version is private until someone runs `zapier-platform promote`
-# (and `migrate` for existing users) by hand. Those steps stay manual on purpose.
+# `zapier-platform push` uploads the version but does NOT promote it: the new version is
+# private until someone runs `zapier-platform promote` (which sends its CHANGELOG.md entry)
+# and `migrate` for existing users, by hand. Those steps stay manual on purpose.
+#
+# ─── SNAPSHOTS ─────────────────────────────────────────────────────────────────
+#
+#   gh workflow run deploy-zapier.yml -f snapshot=<label>
+#
+# Run by hand, the workflow pushes the current commit as the labeled version 0.0.0-<label>
+# (at most 12 characters) instead of the package.json version. Use it to test the pipeline
+# or a branch.
+#
+# ─── TRACKS ────────────────────────────────────────────────────────────────────
+#
+# A prerelease from a nimver track (2.1.0-beta.3) is pushed as the labeled version
+# 2.1.0-beta (see src/shared/version.ts), replacing the track's previous iteration, so test
+# Zaps on it always run the latest one. Labeled versions are for the integration team only: they can't be
+# promoted, migrated to or shared with invited users. Zapier labels allow letters, digits
+# and hyphens, so keep track names short (`2.1.0-beta` is already 10 of the 12 characters).
 #
 # ─── ONE-TIME SETUP ────────────────────────────────────────────────────────────
 #
@@ -21,6 +37,12 @@ on:
   push:
     tags:
       - 'zapier-v*'
+  workflow_dispatch:
+    inputs:
+      snapshot:
+        description: 'Snapshot label: pushes version 0.0.0-<label> (max 12 characters)'
+        required: true
+        default: 'ci'
 
 permissions:
   contents: read
@@ -61,6 +83,15 @@ jobs:
       # Builds (compiling via _zapier-build), validates and uploads. --skip-dep-install keeps
       # the lockfile's versions instead of reinstalling dependencies in a temp dir.
       - name: Push to Zapier
+        if: github.event_name == 'push'
         run: pnpm exec zapier-platform push --skip-dep-install
         env:
+          ZAPIER_DEPLOY_KEY: ${{ secrets.ZAPIER_DEPLOY_KEY }}
+
+      # An empty label would make the CLI push the package.json version, so refuse it.
+      - name: Push a snapshot to Zapier
+        if: github.event_name == 'workflow_dispatch'
+        run: pnpm exec zapier-platform push --skip-dep-install --snapshot "${SNAPSHOT:?snapshot label is empty}"
+        env:
+          SNAPSHOT: ${{ inputs.snapshot }}
           ZAPIER_DEPLOY_KEY: ${{ secrets.ZAPIER_DEPLOY_KEY }}

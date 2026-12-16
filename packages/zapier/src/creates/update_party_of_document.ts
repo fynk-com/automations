@@ -37,7 +37,7 @@ export default {
 				key: 'reference',
 				label: 'Reference',
 				type: 'string',
-				helpText: 'A generic reference of the party (eg. Employer).',
+				helpText: 'A generic reference of the party (e.g. Employer).',
 				required: false,
 				list: false,
 				altersDynamicFields: false,
