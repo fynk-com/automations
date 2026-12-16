@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.7] - 2026-12-16
+
+### Commits
+- fix(n8n): use the fynk logomark with light and dark variants
+- chore(n8n): set the package author to fynk
+
 ## [0.1.6] - 2026-12-15
 
 ### n8n
