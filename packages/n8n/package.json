@@ -1,6 +1,6 @@
 {
 	"name": "@fynk/n8n-nodes-fynk",
-	"version": "0.1.7",
+	"version": "0.1.8",
 	"description": "n8n community node for fynk — automate contract creation, e-signing (SES, AES, QES), and document workflows for proposals, NDAs, sales contracts, and more",
 	"license": "MIT",
 	"homepage": "https://github.com/fynk-com/automations/tree/main/packages/n8n",

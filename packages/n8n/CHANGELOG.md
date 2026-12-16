@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.8] - 2026-12-16
+
+### Commits
+- fix(n8n): title-case the credential name for n8n's package scan
+
 ## [0.1.7] - 2026-12-16
 
 ### Commits
