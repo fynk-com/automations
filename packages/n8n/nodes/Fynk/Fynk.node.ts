@@ -56,7 +56,7 @@ export class Fynk implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'fynk',
 		name: 'fynk',
-		icon: 'file:fynk.svg',
+		icon: { light: 'file:fynk.svg', dark: 'file:fynk.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',

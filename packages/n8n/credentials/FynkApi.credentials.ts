@@ -12,7 +12,7 @@ export class FynkApi implements ICredentialType {
 	// eslint-disable-next-line n8n-nodes-base/cred-class-field-display-name-miscased
 	displayName = 'fynk API';
 
-	icon: Icon = 'file:fynk.svg';
+	icon: Icon = { light: 'file:fynk.svg', dark: 'file:fynk.dark.svg' };
 
 	documentationUrl = 'https://github.com/fynk-com/automations/tree/main/packages/n8n#credentials';
 
