@@ -36,7 +36,7 @@ You need a fynk API access token to use this node.
 1. Log in to your fynk account at [app.fynk.com](https://app.fynk.com)
 2. Navigate to **Account Settings → API Integrations → fynk API**
 3. Generate an API token — make sure it has the required capabilities (e.g. **Document Manager** for document creation)
-4. In n8n, create a new **fynk API** credential and paste the token
+4. In n8n, create a new **Fynk API** credential and paste the token
 
 ## Compatibility
 
