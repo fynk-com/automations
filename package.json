@@ -9,11 +9,11 @@
 		"test": "pnpm -r run test",
 		"prepare": "nimver install-hooks --force",
 		"bump": "nimver bump",
-		"format": "prettier --write .",
-		"format:check": "prettier --check ."
+		"format": "oxfmt",
+		"format:check": "oxfmt --check"
 	},
 	"devDependencies": {
 		"@vingy/nimver": "^5.7.1",
-		"prettier": "3.6.2"
+		"oxfmt": "0.83.0"
 	}
 }

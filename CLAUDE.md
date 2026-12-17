@@ -30,8 +30,8 @@ From the repo root:
 
 - `pnpm install`
 - `pnpm run lint` / `pnpm run build` / `pnpm run test`: run the script in every package that has it
-- `pnpm run format` / `pnpm run format:check`: Prettier over the whole repo, with the shared root `.prettierrc.js` (tabs, single quotes, 100 columns). Markdown is not reflowed.
-- Both packages are TypeScript. n8n lints with `n8n-node lint` (n8n's own rules, required for verification); Zapier with ESLint + typescript-eslint (`packages/zapier/eslint.config.js`) and `pnpm --filter ./packages/zapier typecheck` for source and tests.
+- `pnpm run format` / `pnpm run format:check`: oxfmt over the whole repo, with the shared root `.oxfmtrc.json` (tabs, single quotes, 100 columns; ignores go in its `ignorePatterns`). Markdown is not reflowed.
+- Both packages are TypeScript. n8n lints with `n8n-node lint` (n8n's own ESLint rules, required for verification; strict mode rejects any change to `packages/n8n/eslint.config.mjs`, so n8n stays on ESLint); Zapier with oxlint (`packages/zapier/.oxlintrc.json`) and `pnpm --filter ./packages/zapier typecheck` for source and tests.
 - `pnpm --filter ./packages/<name> <script>`: one package
 
 ## Commits

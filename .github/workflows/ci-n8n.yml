@@ -9,7 +9,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - '.prettierrc.js'
+      - '.oxfmtrc.json'
       - '.github/workflows/ci-n8n.yml'
   push:
     branches: [main]
@@ -18,7 +18,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - '.prettierrc.js'
+      - '.oxfmtrc.json'
       - '.github/workflows/ci-n8n.yml'
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Format
-        run: pnpm exec prettier --check packages/n8n
+        run: pnpm exec oxfmt --check packages/n8n
 
       - name: Lint
         run: pnpm --filter ./packages/n8n run lint

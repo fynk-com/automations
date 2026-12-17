@@ -1,0 +1,37 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript"],
+	"categories": {
+		"correctness": "error"
+	},
+	"env": {
+		"builtin": true
+	},
+	"ignorePatterns": ["dist/", "build/", "zapierwrapper.js", "definition.json"],
+	"rules": {
+		// The rest of eslint:recommended and typescript-eslint's recommended set, which oxlint files
+		// under other categories than correctness.
+		"no-array-constructor": "error",
+		"no-case-declarations": "error",
+		"no-empty": "error",
+		"no-fallthrough": "error",
+		"no-prototype-builtins": "error",
+		"no-regex-spaces": "error",
+		"no-unexpected-multiline": "error",
+		"no-var": "error",
+		"prefer-const": "error",
+		"prefer-rest-params": "error",
+		"prefer-spread": "error",
+		"typescript/ban-ts-comment": "error",
+		"typescript/no-empty-object-type": "error",
+		"typescript/no-explicit-any": "error",
+		"typescript/no-namespace": "error",
+		"typescript/no-require-imports": "error",
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+
+		// Zapier records each function's arity in definition.json (`$func$<arity>$f$`), so unused
+		// (z, bundle) parameters must stay; prefix them with `_` instead.
+		"no-unused-vars": ["error", { "argsIgnorePattern": "^_" }]
+	}
+}

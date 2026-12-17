@@ -9,7 +9,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - '.prettierrc.js'
+      - '.oxfmtrc.json'
       - '.github/workflows/ci-zapier.yml'
   push:
     branches: [main]
@@ -18,7 +18,7 @@ on:
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
-      - '.prettierrc.js'
+      - '.oxfmtrc.json'
       - '.github/workflows/ci-zapier.yml'
 
 permissions:
@@ -48,10 +48,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # From the root, so the root .prettierignore applies.
+      # From the root, where oxfmt and .oxfmtrc.json live.
       - name: Format
         working-directory: .
-        run: pnpm exec prettier --check packages/zapier
+        run: pnpm exec oxfmt --check packages/zapier
 
       - name: Lint
         run: pnpm run lint
