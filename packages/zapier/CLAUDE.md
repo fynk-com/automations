@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Zapier integration for [fynk](https://app.fynk.com), an intelligent document management tool for creating, organizing, and digitally signing legal documents. Built on `zapier-platform-core` 18.3.0.
+Zapier integration for [fynk](https://app.fynk.com), an intelligent document management tool for creating, organizing, and digitally signing legal documents. Built on `zapier-platform-core` 19.4.0.
 
 ## Commands
 
