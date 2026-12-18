@@ -1,5 +1,35 @@
 packages:
   - 'packages/*'
+
+# Versions used by more than one package.
+catalog:
+  typescript: 5.9.2
+
+# Versions used by one package only, one catalog per package.
+catalogs:
+  root:
+    '@vingy/nimver': ^5.7.1
+    oxfmt: 0.83.0
+  n8n:
+    '@n8n/node-cli': ~1.6.4
+    eslint: 9.32.0
+  zapier:
+    '@types/node': ^22.20.8
+    nock: ^13.5.6
+    oxlint: 1.98.0
+    rimraf: ^6.1.5
+    vitest: ^5.1.2
+    # Keep in step with zapier-platform-core, which stays an exact version in
+    # packages/zapier/package.json: the Zapier CLI rejects anything else there.
+    zapier-platform-cli: 19.4.0
+
+# Security fixes within the same major that the dependents pin below the fix.
+# Drop each one once the dependents ship the fix themselves.
+overrides:
+  semver@^7: ^7.8.6
+  qs@^6: ^6.16.1
+  tmp@~0.2: ^0.2.7
+
 allowBuilds:
   cpu-features: false
   esbuild: false

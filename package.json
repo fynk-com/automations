@@ -13,7 +13,7 @@
 		"format:check": "oxfmt --check"
 	},
 	"devDependencies": {
-		"@vingy/nimver": "^5.7.1",
-		"oxfmt": "0.83.0"
+		"@vingy/nimver": "catalog:root",
+		"oxfmt": "catalog:root"
 	}
 }

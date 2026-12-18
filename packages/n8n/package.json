@@ -63,9 +63,9 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "~1.5.5",
-		"eslint": "9.32.0",
-		"typescript": "5.9.2"
+		"@n8n/node-cli": "catalog:n8n",
+		"eslint": "catalog:n8n",
+		"typescript": "catalog:"
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
